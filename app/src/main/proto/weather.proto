@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+option java_package = "com.example.skyoverseer";
+option java_multiple_files = true;
+
+message LocationProto {
+  double latitude = 1;
+  double longitude = 2;
+}
+
+message HourlyWeatherDataProto {
+  int32 weather_code = 1;
+  google.protobuf.Timestamp time = 2;
+  float temperature = 3;
+  float felt_temperature = 4;
+  float wind_speed = 5;
+  float wind_gust_speed = 6;
+  int32 wind_direction = 7;
+  int32 humidity = 8;
+  bool is_day = 9;
+}
+
+message DailyWeatherDataProto {
+  int32 weather_code = 1;
+  google.protobuf.Timestamp time = 2;
+  float temperature = 3;
+  float felt_temperature = 4;
+}
+
+message WeatherDataProto {
+   repeated HourlyWeatherDataProto yesterday = 1;
+   repeated HourlyWeatherDataProto today = 2;
+   repeated HourlyWeatherDataProto tomorrow = 3;
+}
+
+message WeatherAppCacheProto {
+  bool show_current_weather = 1;
+  optional LocationProto current_location = 2;
+  optional string current_city = 3;
+  optional WeatherDataProto current_weather = 4;
+  repeated DailyWeatherDataProto week_weather = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
